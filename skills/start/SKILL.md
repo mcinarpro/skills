@@ -23,6 +23,7 @@ The repository's **Deviations** section (`AGENTS.md`, `CLAUDE.md`) wins over thi
 
 - The issue and its comments. Its parent, if it names one.
 - The repository's instructions, its glossary (`CONTEXT.md` or `GLOSSARY.md`), the records in `docs/adr/` for the area.
+- The ticket has a screen: `DESIGN.md`, when there is one, on `main` or on the draft's branch. The ticket names that branch, or the issue that chose the look, which names it.
 
 ## 3. Set up
 

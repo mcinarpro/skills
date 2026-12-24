@@ -13,6 +13,7 @@ Interview the user until nothing is assumed. Build nothing.
 - A question: numbered, one sentence. Then your recommended answer: one sentence, worded so that "yes" accepts it.
 - Facts are yours to find: read the repository, look it up. Decisions are the user's.
 - What talking cannot settle – how a screen should feel – is not asked. Say it needs a draft: `mehmetcinar-skills:prototype` builds one, on the user's yes.
+- A new site or app: its look is a decision too. Ask who chooses it. Ask for two or three sites they like, with what they like in each: that one has no answer to recommend.
 
 ## As it goes
 
@@ -27,4 +28,5 @@ When no question is left:
 
 - Say what was decided and what is left out, in a few lines.
 - Say whether it fits one spec. Too big: name the first piece – one that can be used on its own – and keep the rest for later.
+- A look still to choose: `mehmetcinar-skills:prototype` comes before the spec.
 - Next: `/mehmetcinar-skills:spec`, in this same conversation.

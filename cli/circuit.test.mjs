@@ -47,6 +47,11 @@ test("an answer written after the last review is seen, with nothing pushed", () 
   assert.equal(readReview([DOES_NOT, answer, DOES_NOT], HEAD).answered, false);
 });
 
+test("what a review says before the yes is not read as its verdict", () => {
+  const review = comment("## Review\n\n**Verdict:** does not hold – at `1bcefaf`\n\n### Before your yes\n\n- The rate of `f090a39` still holds: nothing here changes it\n\n### Does not hold\n\n- `quote.js:7` – rounds up");
+  assert.deepEqual(readReview([review], HEAD), { verdict: "does not hold", at: "1bcefaf", current: true, answered: false });
+});
+
 test("a review of an older commit is not the last commit's", () => {
   assert.equal(readReview([comment("## Review\n\n**Verdict:** holds – at `f090a39`")], HEAD).current, false);
 });
@@ -133,6 +138,16 @@ test("a blocker that is closed blocks nothing, and GitHub's own blockers count",
   const facts = { ...FACTS, issues: [issue(15, "the gallery", { body: "## Blocked by\n\n- #2" }), issue(30, "another"), issue(31, "a third")], pulls: [], blockers: { 31: [30] } };
   const { tickets } = ticketsOf(facts);
   assert.deepEqual(tickets.map((t) => [t.issue, t.next]), [[15, "start"], [30, "start"], [31, "unblock"]]);
+});
+
+test("a ticket waits for a choice that is an issue of its own, labelled grill", () => {
+  const look = issue(40, "the look of the site", { labels: [{ name: "grill" }] });
+  const facts = { ...FACTS, issues: [look, issue(41, "the home page", { body: "## Blocked by\n\n- #40" }), issue(42, "the gallery", { body: "## Blocked by\n\n- #41" })], pulls: [] };
+  const { tickets, aside } = ticketsOf(facts);
+  assert.deepEqual(tickets.map((t) => [t.issue, t.next, t.blocked_by]), [[41, "unblock", [40]], [42, "unblock", [41]]]);
+  assert.deepEqual(aside.map((one) => [one.issue, one.kind]), [[40, "grill"]]);
+  // The look chosen, its issue is closed: the first screen can start, and the others still wait for it.
+  assert.deepEqual(ticketsOf({ ...facts, issues: facts.issues.slice(1) }).tickets.map((t) => [t.issue, t.next]), [[41, "start"], [42, "unblock"]]);
 });
 
 test("the line as text", () => {

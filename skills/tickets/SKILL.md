@@ -13,6 +13,9 @@ Cut the work into tickets. `$ARGUMENTS` names the spec's issue: read it with its
 - It fits one session. In doubt, cut smaller.
 - A new project: the first ticket is its skeleton – almost empty, but it runs, its checks run on every pull request, and it is deployed.
 - Work that only prepares the ground comes first, as its own ticket.
+- A new site or app: the first ticket with a screen brings `DESIGN.md` from the draft's branch. It blocks the other tickets with a screen.
+- Its look was chosen on a draft: that ticket names the draft's branch.
+- Its look is not chosen: the choice is an issue too, though not a ticket. It blocks that ticket, which names it in place of the branch. The skeleton does not wait for it.
 - A ticket names its blockers: the tickets that must land before it starts. Real ones only.
 - One mechanical change across the whole code, such as a rename: add the new beside the old, move the callers in batches, remove the old last.
 
@@ -21,6 +24,7 @@ Cut the work into tickets. `$ARGUMENTS` names the spec's issue: read it with its
 - A numbered list. For each: title, what it makes work, blocked by.
 - Ask: right size? Right blockers? Change it until the user says yes.
 - Publish nothing before that yes.
+- A look still to choose: say it above the list, with its issue. `mehmetcinar-skills:prototype` settles it.
 
 ## 3. Publish
 
@@ -42,7 +46,7 @@ Cut the work into tickets. `$ARGUMENTS` names the spec's issue: read it with its
   - <what belongs to another ticket>
   ```
 
-- Labelled `ready`.
+- Labelled `ready`. The choice of a look: labelled `grill`, its body a sentence – what is to choose, and by whom.
 - Sub-issue of the spec, when there is one: `gh api -X POST repos/<owner>/<repo>/issues/<spec>/sub_issues -F sub_issue_id=<ticket's id>`.
 - Blockers: `gh api -X POST repos/<owner>/<repo>/issues/<ticket>/dependencies/blocked_by -F issue_id=<blocker's id>`. An `id` is the issue's `id` field, not its number.
 - Either one refused: `Part of #<spec>` at the top of the body, a `## Blocked by` section at its end.

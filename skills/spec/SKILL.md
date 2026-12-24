@@ -32,6 +32,7 @@ Write the conversation as one issue. Do not interview: an open question goes bac
 ```
 
 - The glossary's terms. No file path, no code: they go stale.
+- A new site or app: one decision is its look – the version chosen, by whom, the draft's branch. Not chosen: write `Look: to choose`, and say that `mehmetcinar-skills:prototype` comes before its screens are built.
 - A line that changes nothing for the one who builds goes.
 - Longer than a screen: it is two specs. Write the first, name the second.
 

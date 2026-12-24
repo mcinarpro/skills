@@ -8,6 +8,8 @@ One way to carry an idea to `main`, whatever the project's technology. A Claude 
 2. `spec` – what was decided, as one short issue.
 3. `tickets` – the spec cut into thin slices, one session each, labelled `ready`.
 
+A new site or app: its look is chosen between `grill` and `spec`, on whole pages that `prototype` builds from sites or themes that exist. The choice is kept in `DESIGN.md`.
+
 Small enough for one session: skip `spec`, and run `tickets` on the conversation.
 
 ## What arrives raw
@@ -97,7 +99,7 @@ claude plugin eval . --runs 2 --scaffold --allow-tools Write Edit Bash --judge-m
 
 - `--scaffold` builds the small repository a case works in. `--allow-tools` lets the session write and run code there.
 - `--judge-model sonnet`: the default judge refuses good replies too often.
-- The sandbox's shell cannot write. A git step is graded on the attempt, not on the result.
+- The sandbox's shell cannot write, and may refuse `git`. A git step is graded on the attempt, or on what the answer says of it, not on the result.
 - A check on a format of ours – the handoff's five headings – shows that the skill was applied, not that it does better. Read the gap with that in mind.
 - The hook and the command have their own tests: `npm test`. They run on every push to `main` and on every pull request.
 - What a skill does on GitHub has no case here. It is tried on a real, throwaway repository, each skill in its own session: `setup`, `spec`, `tickets`, `triage`, `start`, `review`, `fix`, `review` again, `close`, `check`.
