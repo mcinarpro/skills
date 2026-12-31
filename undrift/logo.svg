@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The slash that calls a skill, drawn as a wand. Undrift shows it at 20 px. -->
+  <rect width="256" height="256" rx="57" fill="#8a3a86"/>
+  <g fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="32" d="M66 194L114 62"/><path stroke-width="8" fill="#ffffff"  d="M170 78Q179.88 106.12 208 116Q179.88 125.88 170 154Q160.12 125.88 132 116Q160.12 106.12 170 78Z"/>
+  </g>
+</svg>
